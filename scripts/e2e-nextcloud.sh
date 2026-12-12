@@ -335,6 +335,9 @@ if [ -n "${GROUPFOLDER:-}" ]; then
     plain="$("$WUSEL" ipc stat /plain-folder 2>/dev/null || true)"
     echo "$plain" | grep -q '"folder_kind":"plain"' \
         || fail "an ordinary folder is marked as a group folder: $plain"
+    # An unpinned folder carries no `state`, but a folded `folder_state`.
+    echo "$plain" | grep -q '"folder_state":' \
+        || fail "an unpinned folder reports no folder_state: $plain"
     ok "Team folder marked at its root only"
 else
     echo "!! SKIPPED: step 4b - Team folder marking (the groupfolders app was not available)"
